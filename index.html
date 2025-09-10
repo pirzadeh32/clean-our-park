@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>شهر ما خانه ما 🍃</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #87CEEB, #32CD32);
+    }
+
+    h1 {
+      color: white;
+      padding: 20px;
+    }
+
+    #game-area {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+    }
+
+    .trash {
+      position: absolute;
+      width: 60px;
+      cursor: grab;
+    }
+
+    #bin {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 90px;
+    }
+  </style>
+</head>
+<body>
+  <h1>شهر ما خانه ما  🍃🗑️<br>در زیبایی شهر کوشا باشید</h1>
+
+  <div id="game-area">
+   
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046786.png" class="trash" style="top:50px; left:100px;" draggable="true"> <!-- چیپس -->
+    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="trash" style="top:150px; left:250px;" draggable="true"> <!-- نوشابه -->
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="trash" style="top:200px; left:400px;" draggable="true"> <!-- شکلات -->
+    <img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" class="trash" style="top:100px; left:600px;" draggable="true"> <!-- پیتزا -->
+
+    
+    <img id="bin" src="https://cdn-icons-png.flaticon.com/512/5028/5028066.png">
+  </div>
+
+  <script>
+    const trashItems = document.querySelectorAll(".trash");
+    const bin = document.getElementById("bin");
+
+    trashItems.forEach(item => {
+      item.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("id", e.target.src);
+        e.target.style.opacity = "0.5";
+      });
+
+      item.addEventListener("dragend", e => {
+        e.target.style.opacity = "1";
+      });
+    });
+
+    bin.addEventListener("dragover", e => {
+      e.preventDefault();
+    });
+
+    bin.addEventListener("drop", e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("id");
+      const trash = [...trashItems].find(t => t.src === id);
+      if (trash) {
+        trash.remove();
+      }
+
+      if (document.querySelectorAll(".trash").length === 0) {
+        alert("🎉 آفرین! پارک پاک شد!");
+      }
+    });
+  </script>
+</body>
+</html>
